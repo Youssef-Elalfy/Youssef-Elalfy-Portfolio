@@ -67,6 +67,13 @@ export const recentProjects: Project[] = [
     ],
     status_note: 'An independent creative concept. Brand marks and product photography belong to their respective rights holders. Representative imagery is identified in the original experience.',
     gallery: blackFoxGallery,
+    film: {
+      video: '/projects/black-fox-coffee/showcase.mp4',
+      poster: '/projects/black-fox-coffee/showcase-poster.webp',
+      width: 1600, height: 900, after: 1,
+      alt: 'Thirty-second cinematic recording of the BLACK FOX COFFEE website',
+      caption: 'The split-bean opening, Signature drinks, winter collection and bilingual menu in motion. Silent recording.',
+    },
   },
   {
     id: 'professor-agency-egypt', slug: 'professor-agency-egypt', title: 'PROFESSOR AGENCY EGYPT', year: 2026,
@@ -94,6 +101,13 @@ export const recentProjects: Project[] = [
     status_note: 'Built as a full-stack hiring challenge. The agency website is available in a public review deployment.',
     image_note: 'Captured from the visitor-facing pages of the public deployment.',
     gallery: professorGallery,
+    film: {
+      video: '/projects/professor-agency-egypt/showcase.mp4',
+      poster: '/projects/professor-agency-egypt/showcase-poster.webp',
+      width: 1600, height: 900, after: 1,
+      alt: 'Thirty-second cinematic recording of the PROFESSOR AGENCY EGYPT website',
+      caption: 'The agency’s opening, work, services and Arabic navigation in motion. Silent recording.',
+    },
   },
 ];
 
@@ -120,6 +134,10 @@ export const recentProjectsAr: Record<string, ProjectTranslation> = {
     status_note: 'مشروع إبداعي مستقل. تعود العلامات وصور المنتجات لأصحاب حقوقها، وتُوضّح الصور التمثيلية داخل التجربة الأصلية.',
     image_note: '',
     gallery: blackFoxArabicGallery,
+    film: {
+      alt: 'فيديو سينمائي مدته 30 ثانية لموقع BLACK FOX COFFEE',
+      caption: 'افتتاح حبة القهوة ومشروبات Signature وتشكيلة الشتاء والقائمة ثنائية اللغة أثناء التفاعل. تسجيل من غير صوت.',
+    },
   },
   'professor-agency-egypt': {
     category: 'تطوير متكامل / موقع وكالة إبداعية',
@@ -141,5 +159,9 @@ export const recentProjectsAr: Record<string, ProjectTranslation> = {
     status_note: 'نُفّذ المشروع كتحدٍّ للتوظيف في التطوير المتكامل. موقع الوكالة متاح في نسخة مراجعة عامة.',
     image_note: 'اللقطات من الصفحات المخصصة للزوار في النسخة المنشورة.',
     gallery: professorImages.map(([, , , , , alt, caption]) => ({ alt, caption })),
+    film: {
+      alt: 'فيديو سينمائي مدته 30 ثانية لموقع PROFESSOR AGENCY EGYPT',
+      caption: 'افتتاح الموقع وأعمال الوكالة وخدماتها والتنقل بالعربية أثناء التفاعل. تسجيل من غير صوت.',
+    },
   },
 };

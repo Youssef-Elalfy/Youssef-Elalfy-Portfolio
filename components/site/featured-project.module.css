@@ -167,3 +167,51 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { transition-duration: 0s; }
 }
+.showcaseFilm {
+  margin-block: clamp(36px, 6vw, 92px) var(--chapter-gap);
+  display: grid;
+  gap: 12px;
+}
+.showcaseFilmFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--case-radius, 10px);
+  background: var(--case-surface);
+  box-shadow: 0 0 0 1px var(--case-line);
+}
+.showcaseFilmFrame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -4px;
+  object-fit: contain;
+}
+.showcaseFilmFrame > img { object-fit: cover; pointer-events: none; }
+.showcasePlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: max-content;
+  height: max-content;
+  min-height: 54px;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: 999px;
+  background: rgba(7, 10, 11, 0.84);
+  color: #fff;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.showcasePlay:hover { transform: scale(1.06); background: rgba(7, 10, 11, 0.96); }
+.showcasePlay:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.showcaseFilm figcaption { color: var(--moss); font-size: clamp(0.88rem, 1vw, 1rem); line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  .showcasePlay { transition: none; }
+  .showcasePlay:hover { transform: none; }
+}

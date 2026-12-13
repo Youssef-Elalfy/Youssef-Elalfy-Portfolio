@@ -11,6 +11,7 @@ import { SITE_URL, alternates, localePath, type Locale } from '@/i18n/config';
 import { format, getDictionary } from '@/i18n';
 import { getAllProjects, getRecentProjects } from '@/i18n/projects';
 import { ProjectImageButton, ProjectMedia } from './FeaturedProjectGallery';
+import { FeaturedProjectFilm } from './FeaturedProjectFilm';
 import { MotionDirector } from '@/components/motion/MotionDirector';
 import { RevealText } from '@/components/motion/RevealText';
 import styles from './featured-project.module.css';
@@ -178,6 +179,8 @@ export function FeaturedProjectPage({ slug, locale }: { slug: string; locale: Lo
               {project.image_note && <p className={styles.mediaNote}>{project.image_note}</p>}
             </div>
           )}
+
+          {project.film && <FeaturedProjectFilm film={project.film} />}
 
           <Story id="overview" title={t.overview}>
             <p className={styles.lead} data-reveal="fade">{project.purpose ?? project.description}</p>
