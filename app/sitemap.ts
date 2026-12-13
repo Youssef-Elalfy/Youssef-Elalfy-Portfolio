@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { allProjects } from '@/data/projects';
+import { recentProjects } from '@/data/projects.featured';
 import { SITE_URL, localePath } from '@/i18n/config';
 
 function entry(path: string, priority: number): MetadataRoute.Sitemap {
@@ -8,5 +9,5 @@ function entry(path: string, priority: number): MetadataRoute.Sitemap {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...entry('/', 1), ...allProjects.flatMap(project => entry(`/projects/${project.slug}`, 0.7))];
+  return [...entry('/', 1), ...[...recentProjects, ...allProjects].flatMap(project => entry(`/projects/${project.slug}`, 0.7))];
 }

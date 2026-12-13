@@ -11,6 +11,7 @@ const tone: Record<ProjectStatus, string> = {
   'Educational project': 'edu',
   Prototype: 'concept',
   'Design concept': 'concept',
+  'Independent creative concept': 'concept',
 };
 
 export function StatusBadge({ status, labels }: { status?: ProjectStatus; labels: StatusLabels }) {

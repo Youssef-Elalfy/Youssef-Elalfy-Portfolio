@@ -1,12 +1,13 @@
 import { allProjects, archivedProjects, projects } from '@/data/projects';
 import { projectsAr } from '@/data/projects.ar';
+import { recentProjects, recentProjectsAr } from '@/data/projects.featured';
 import type { Project } from '@/types';
 import type { Locale } from './config';
 
 /** Returns the project with its text in the requested language. Facts and media stay shared. */
 export function localizeProject(project: Project, locale: Locale): Project {
   if (locale === 'en') return project;
-  const ar = projectsAr[project.id];
+  const ar = projectsAr[project.id] ?? recentProjectsAr[project.id];
   if (!ar) return project;
   return {
     ...project,
@@ -29,3 +30,4 @@ export function localizeProject(project: Project, locale: Locale): Project {
 export const getProjects = (locale: Locale) => projects.map(project => localizeProject(project, locale));
 export const getArchived = (locale: Locale) => archivedProjects.map(project => localizeProject(project, locale));
 export const getAllProjects = (locale: Locale) => allProjects.map(project => localizeProject(project, locale));
+export const getRecentProjects = (locale: Locale) => recentProjects.map(project => localizeProject(project, locale));

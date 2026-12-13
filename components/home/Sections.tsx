@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-reac
 import { ContactForm } from '@/components/ContactForm';
 import { localePath, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
-import { getAllProjects, getArchived, getProjects } from '@/i18n/projects';
+import { getAllProjects, getArchived, getProjects, getRecentProjects } from '@/i18n/projects';
 import { RevealText } from '@/components/motion/RevealText';
 import { ExpertiseExplorer } from './ExpertiseExplorer';
 import { WorkGallery } from './WorkGallery';
@@ -25,7 +25,7 @@ export function WorkSection({ locale }: { locale: Locale }) {
         <RevealText as="h2" id="work-title" className="display" text={t.title} />
         <p className="section-lede" data-reveal="fade">{t.lede}</p>
       </header>
-      <WorkGallery projects={getProjects(locale)} archived={getArchived(locale)} />
+      <WorkGallery projects={[...getRecentProjects(locale), ...getProjects(locale)]} archived={getArchived(locale)} />
     </section>
   );
 }

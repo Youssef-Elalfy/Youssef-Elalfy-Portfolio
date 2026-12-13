@@ -6,6 +6,7 @@ export type ProjectStatus =
   | 'Local application'
   | 'Prototype'
   | 'Design concept'
+  | 'Independent creative concept'
   | 'Educational project';
 
 /** Filter groups used by the Selected Work gallery. A project can belong to several. */
@@ -17,6 +18,7 @@ export interface ProjectImage {
   caption: string;
   width: number;
   height: number;
+  viewport?: 'mobile' | 'tablet';
 }
 
 /** A real 25–35 s recording of the project, shown inline in the case study gallery as a living screenshot. */
@@ -37,6 +39,7 @@ export interface Project {
   /** Alternative or native-language name, e.g. the Arabic wordmark. */
   aka?: string;
   slug: string;
+  year?: number;
   /** One-line hook used in the gallery. */
   tagline?: string;
   description: string;
